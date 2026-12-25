@@ -34,7 +34,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up the configuration entry."""
     coordinator = config_entry.runtime_data
-    async_add_entities([PhilipsTVLightEntity(coordinator)])
+    if coordinator.api.ambilight_modes:
+        async_add_entities([PhilipsTVLightEntity(coordinator)])
 
 
 def _get_settings(style: AmbilightCurrentConfiguration):

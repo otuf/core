@@ -1,0 +1,141 @@
+{
+  "endpoint": "https://apigw.tuyaeu.com",
+  "mqtt_connected": true,
+  "disabled_by": null,
+  "disabled_polling": false,
+  "name": "Music Light",
+  "category": "dd",
+  "product_id": "nvfrtxlq",
+  "product_name": "Music Light",
+  "online": true,
+  "sub": true,
+  "time_zone": "+01:00",
+  "active_time": "2025-01-22T16:04:16+00:00",
+  "create_time": "2025-01-22T16:04:16+00:00",
+  "update_time": "2025-01-22T16:04:16+00:00",
+  "function": {
+    "switch_led": {
+      "type": "Boolean",
+      "value": "{}"
+    },
+    "work_mode": {
+      "type": "Enum",
+      "value": "{\"range\":[\"music\"]}"
+    },
+    "bright_value": {
+      "type": "Integer",
+      "value": "{\"min\":10,\"max\":1000,\"scale\":0,\"step\":1}"
+    },
+    "colour_data": {
+      "type": "Json",
+      "value": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}"
+    },
+    "countdown": {
+      "type": "Integer",
+      "value": "{\"min\":0,\"max\":86400,\"scale\":0,\"step\":1}"
+    },
+    "control_data": {
+      "type": "Json",
+      "value": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}"
+    }
+  },
+  "local_strategy": {
+    "1": {
+      "value_convert": "default",
+      "status_code": "switch_led",
+      "config_item": {
+        "statusFormat": "{\"switch_led\":\"$\"}",
+        "valueDesc": "{}",
+        "valueType": "Boolean",
+        "enumMappingMap": {},
+        "pid": "nvfrtxlq"
+      }
+    },
+    "2": {
+      "value_convert": "default",
+      "status_code": "work_mode",
+      "config_item": {
+        "statusFormat": "{\"work_mode\":\"$\"}",
+        "valueDesc": "{\"range\":[\"music\"]}",
+        "valueType": "Enum",
+        "enumMappingMap": {},
+        "pid": "nvfrtxlq"
+      }
+    },
+    "3": {
+      "value_convert": "default",
+      "status_code": "bright_value",
+      "config_item": {
+        "statusFormat": "{\"bright_value\":\"$\"}",
+        "valueDesc": "{\"min\":10,\"max\":1000,\"scale\":0,\"step\":1}",
+        "valueType": "Integer",
+        "enumMappingMap": {},
+        "pid": "nvfrtxlq"
+      }
+    },
+    "5": {
+      "value_convert": "dj_v2_color_alg",
+      "status_code": "colour_data",
+      "config_item": {
+        "statusFormat": "{\"colour_data\":\"$\"}",
+        "valueDesc": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+        "valueType": "Json",
+        "enumMappingMap": {},
+        "pid": "nvfrtxlq"
+      }
+    },
+    "7": {
+      "value_convert": "default",
+      "status_code": "countdown",
+      "config_item": {
+        "statusFormat": "{\"countdown\":\"$\"}",
+        "valueDesc": "{\"min\":0,\"max\":86400,\"scale\":0,\"step\":1}",
+        "valueType": "Integer",
+        "enumMappingMap": {},
+        "pid": "nvfrtxlq"
+      }
+    }
+  },
+  "status_range": {
+    "switch_led": {
+      "type": "Boolean",
+      "value": "{}",
+      "report_type": null
+    },
+    "work_mode": {
+      "type": "Enum",
+      "value": "{\"range\":[\"music\"]}",
+      "report_type": null
+    },
+    "bright_value": {
+      "type": "Integer",
+      "value": "{\"min\":10,\"max\":1000,\"scale\":0,\"step\":1}",
+      "report_type": null
+    },
+    "colour_data": {
+      "type": "Json",
+      "value": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+      "report_type": null
+    },
+    "countdown": {
+      "type": "Integer",
+      "value": "{\"min\":0,\"max\":86400,\"scale\":0,\"step\":1}",
+      "report_type": null
+    }
+  },
+  "status": {
+    "switch_led": true,
+    "work_mode": "color",
+    "bright_value": 10,
+    "colour_data": {
+      "h": 240,
+      "s": 1000,
+      "v": 1000
+    },
+    "countdown": 0
+  },
+  "set_up": true,
+  "support_local": true,
+  "quirk": null,
+  "warnings": null
+}

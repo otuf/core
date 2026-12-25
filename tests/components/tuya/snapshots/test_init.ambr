@@ -8299,6 +8299,36 @@
     'via_device_id': None,
   })
 # ---
+# name: test_device_registry[qlxtrfvndd]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'tuya',
+        'qlxtrfvndd',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'Tuya',
+    'model': 'Music Light',
+    'model_id': 'nvfrtxlq',
+    'name': 'Music Light',
+    'name_by_user': None,
+    'serial_number': None,
+    'sw_version': None,
+    'via_device_id': None,
+  })
+# ---
 # name: test_device_registry[qpic3qqzgk]
   DeviceRegistryEntrySnapshot({
     'area_id': None,

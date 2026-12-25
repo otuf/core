@@ -164,6 +164,31 @@ async def test_wine_cooler_light(
                 {"code": "bright_value", "value": 255},
             ],
         ),
+        (
+            "dd_nvfrtxlq",
+            "light.music_light",
+            LightService.TURN_ON,
+            {
+                LightServiceArgument.BRIGHTNESS: 255,
+                LightServiceArgument.HS_COLOR: (120, 100),
+            },
+            [
+                {"code": "switch_led", "value": True},
+                {"code": "colour_data", "value": '{"h": 120, "s": 1000, "v": 1000}'},
+            ],
+        ),
+        (
+            "dd_nvfrtxlq",
+            "light.music_light",
+            LightService.TURN_ON,
+            {
+                LightServiceArgument.BRIGHTNESS: 51,
+            },
+            [
+                {"code": "switch_led", "value": True},
+                {"code": "colour_data", "value": '{"h": 240, "s": 1000, "v": 200}'},
+            ],
+        ),
     ],
 )
 async def test_action(

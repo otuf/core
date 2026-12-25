@@ -1,13 +1,14 @@
 """Test Volvo init."""
 
 from collections.abc import Awaitable, Callable
+from datetime import timedelta
 from http import HTTPStatus
 import time
 from unittest.mock import AsyncMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from volvocarsapi.api import VolvoCarsApi
 from volvocarsapi.auth import (
@@ -15,7 +16,7 @@ from volvocarsapi.auth import (
     VOLVOID_MIGRATION_URL,
     VOLVOID_SERVER,
 )
-from volvocarsapi.models import VolvoAuthException
+from volvocarsapi.models import VolvoApiException, VolvoAuthException
 
 from homeassistant.components.volvo.api import TOKEN_REFRESH_FORBIDDEN_GRACE
 from homeassistant.components.volvo.const import DATA_REFRESH_FORBIDDEN, DOMAIN
@@ -190,6 +191,30 @@ async def test_vehicle_auth_failure(
     configure_mock(mock_method, return_value=None, side_effect=VolvoAuthException())
     assert not await setup_integration()
     assert mock_config_entry.state is ConfigEntryState.SETUP_ERROR
+
+
+@pytest.mark.parametrize("method", ["async_get_vehicle_details", "async_get_commands"])
+async def test_api_failure_retries_setup(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    mock_config_entry: MockConfigEntry,
+    setup_integration: Callable[[], Awaitable[bool]],
+    mock_api: VolvoCarsApi,
+    method: str,
+) -> None:
+    """Test setup is retried and recovers after an API failure."""
+    mock_method: AsyncMock = getattr(mock_api, method)
+    return_value = mock_method.return_value
+
+    configure_mock(mock_method, side_effect=VolvoApiException("TimeoutError", ""))
+    assert not await setup_integration()
+    assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
+
+    configure_mock(mock_method, return_value=return_value)
+    freezer.tick(timedelta(seconds=10))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert mock_config_entry.state is ConfigEntryState.LOADED
 
 
 async def test_oauth_implementation_not_available(
